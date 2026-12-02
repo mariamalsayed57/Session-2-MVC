@@ -22,7 +22,8 @@ namespace GymManagmentSystem.Controllers
 
         public async Task<IActionResult> Index()
         {
-            var Plans = await _planRepository.GetAllAsync();     
+            var Plans = await _planRepository.GetAllAsync();
+            
             return View(Plans);
         }
 
@@ -32,23 +33,30 @@ namespace GymManagmentSystem.Controllers
         {
             if(Id <= 0)
             {
+                TempData["ErrorMessage"] = "Plan Can Not Be Edited";
                 return RedirectToAction(nameof(Index));
             }
             var plan = await _planRepository.GetPlanByIdAsync(Id, ct);
             if(plan == null)
             {
+                TempData["ErrorMessage"] = "Plan Can Not Be Edited";
                 return RedirectToAction(nameof(Index));
             }
             if (!plan.IsActive)
             {
-                return RedirectToAction(nameof(Index));
+                TempData["ErrorMessage"] = "Plan Can Not Be Edited";
+                return Redirect("/Plan/Index");
             }
 
            
             var hasActiceMemberShip =await _membershipRepository.AnyAsync(m => m.PlanID == Id && m.EndDate > DateTime.Now, ct);
 
             if (hasActiceMemberShip)
-                    return RedirectToAction(nameof(Index));
+            {
+                TempData["ErrorMessage"] = "Plan Can Not Be Edited";
+                return RedirectToAction(nameof(Index));
+            }
+                    
                 
 
             return View(plan);
