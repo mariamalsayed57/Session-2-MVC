@@ -9,5 +9,7 @@ namespace GymManagmentSystem.Repositories.Interfaces
         Task<Traineer> AddTrainerAsync(Traineer trainer, CancellationToken ct = default);
         Task DeleteTrainerAsync(Traineer trainer, CancellationToken ct = default);
         Task<bool> HasSessionsAsync(int trainerId, CancellationToken ct = default);
+        Task<int> UpdateAsync(CancellationToken ct = default);
+
     }
 }

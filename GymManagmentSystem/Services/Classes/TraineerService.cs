@@ -95,6 +95,47 @@ namespace GymManagmentSystem.Services.Classes
             return trainerViewModel;
         }
 
+        public async Task<UpdateTraineerViewModel?> GetTrainerForEditAsync(int trainerId, CancellationToken ct = default)
+        {
+            var trainer = await _trainerRepository.GetTrainerByIdAsync(trainerId, ct);
+            if (trainer is null) return null;
+
+            return new UpdateTraineerViewModel
+            {
+                Id = trainer.Id,
+                Name = trainer.Name,
+                Email = trainer.Email,
+                Phone = trainer.Phone,
+                Specialties = trainer.Specialties,
+                BuildingNumber = trainer.Address.BuldingNumber,
+                Street = trainer.Address.Street,
+                City = trainer.Address.City
+            };
+        }
+
+        public async Task<bool> UpdateTrainerAsync(int trainerId, UpdateTraineerViewModel model, CancellationToken ct = default)
+        {
+            var trainer = await _trainerRepository.GetTrainerByIdAsync(trainerId, ct);
+            if (trainer is null) return false;
+
+            trainer.Email = model.Email;
+            trainer.Phone = model.Phone;
+            trainer.Specialties = model.Specialties;
+            trainer.Address.BuldingNumber = model.BuildingNumber;
+            trainer.Address.Street = model.Street;
+            trainer.Address.City = model.City;
+
+            try
+            {
+                await _trainerRepository.UpdateAsync(ct);
+                return true;
+            }
+            catch (DbUpdateException)
+            {
+                return false;
+            }
+        }
+
 
     }
 }

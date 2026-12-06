@@ -30,9 +30,12 @@ namespace GymManagmentSystem.Repositories.Classes
         => await _gymdbContext.Traineers.AsNoTracking().ToListAsync(ct);
 
         public async Task<Traineer?> GetTrainerByIdAsync(int Id, CancellationToken ct = default)
-        => await _gymdbContext.Traineers.AsNoTracking().FirstOrDefaultAsync(t => t.Id == Id, ct);
+         => await _gymdbContext.Traineers.FirstOrDefaultAsync(t => t.Id == Id, ct);
 
         public async Task<bool> HasSessionsAsync(int trainerId, CancellationToken ct = default)
          => await _gymdbContext.Sessions.AnyAsync(s => s.Id == trainerId, ct);
+        public async Task<int> UpdateAsync(CancellationToken ct = default)
+         => await _gymdbContext.SaveChangesAsync(ct);
+
     }
 }

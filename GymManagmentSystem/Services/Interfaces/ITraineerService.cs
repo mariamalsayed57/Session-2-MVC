@@ -9,5 +9,7 @@ namespace GymManagmentSystem.Services.Interfaces
         Task<TraineerDetailsViewModel?> GetTrainerDetailsAsync(int trainerId, CancellationToken ct = default);
         Task<bool> CreateTrainerAsync(CreateTraineerViewModel model ,CancellationToken ct = default);
         Task<bool> DeleteTrainerAsync(int trainerId, CancellationToken ct = default);
+        Task<UpdateTraineerViewModel?> GetTrainerForEditAsync(int trainerId, CancellationToken ct = default);
+        Task<bool> UpdateTrainerAsync(int trainerId, UpdateTraineerViewModel model, CancellationToken ct = default);
     }
 }
