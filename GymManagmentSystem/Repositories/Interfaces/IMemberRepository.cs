@@ -1,0 +1,10 @@
+﻿using GymManagmentSystem.Entities;
+
+namespace GymManagmentSystem.Repositories.Interfaces
+{
+    public interface IMemberRepository
+    {
+        Task<IEnumerable<Member>> GetAllMemberAsync(CancellationToken ct = default);
+        Task<Member?> GetMemberByIdWithCurrentOrUpcomingMemberShipAsync(int id,DateTime now ,CancellationToken ct = default);
+    }
+}

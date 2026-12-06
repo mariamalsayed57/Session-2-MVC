@@ -40,9 +40,8 @@ namespace GymManagmentSystem.Migrations
                     b.Property<string>("CreatedBy")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("DateBirth")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<DateTime>("DateBirth")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("Email")
                         .IsRequired()
@@ -61,7 +60,10 @@ namespace GymManagmentSystem.Migrations
                         .HasMaxLength(11)
                         .HasColumnType("varchar");
 
-                    b.Property<DateTime>("UpdatedAt")
+                    b.Property<string>("Photo")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2");
 
                     b.ComplexProperty(typeof(Dictionary<string, object>), "Address", "GymManagmentSystem.Entities.Member.Address#Address", b1 =>
@@ -124,7 +126,7 @@ namespace GymManagmentSystem.Migrations
                     b.Property<DateTime>("StartDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<DateTime>("UpdatedAt")
+                    b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2");
 
                     b.HasKey("Id");
@@ -152,12 +154,12 @@ namespace GymManagmentSystem.Migrations
                     b.Property<string>("CreatedBy")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("DurationDays")
-                        .HasColumnType("int");
-
-                    b.Property<string>("Dwscription")
+                    b.Property<string>("Description")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("DurationDays")
+                        .HasColumnType("int");
 
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
@@ -169,7 +171,7 @@ namespace GymManagmentSystem.Migrations
                     b.Property<decimal>("Price")
                         .HasColumnType("decimal(18,2)");
 
-                    b.Property<DateTime>("UpdatedAt")
+                    b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2");
 
                     b.HasKey("Id");
@@ -212,7 +214,7 @@ namespace GymManagmentSystem.Migrations
                     b.Property<int>("TraineerId")
                         .HasColumnType("int");
 
-                    b.Property<DateTime>("UpdatedAt")
+                    b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2");
 
                     b.HasKey("Id");
@@ -243,9 +245,8 @@ namespace GymManagmentSystem.Migrations
                     b.Property<string>("CreatedBy")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("DateBirth")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<DateTime>("DateBirth")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("Email")
                         .IsRequired()
@@ -254,7 +255,7 @@ namespace GymManagmentSystem.Migrations
                     b.Property<int>("Gender")
                         .HasColumnType("int");
 
-                    b.Property<DateTime>("HiteDate")
+                    b.Property<DateTime>("HireDate")
                         .HasColumnType("datetime2");
 
                     b.Property<string>("Name")
@@ -270,7 +271,7 @@ namespace GymManagmentSystem.Migrations
                     b.Property<int>("Specialties")
                         .HasColumnType("int");
 
-                    b.Property<DateTime>("UpdatedAt")
+                    b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2");
 
                     b.ComplexProperty(typeof(Dictionary<string, object>), "Address", "GymManagmentSystem.Entities.Traineer.Address#Address", b1 =>
@@ -310,7 +311,7 @@ namespace GymManagmentSystem.Migrations
             modelBuilder.Entity("GymManagmentSystem.Entities.MemberShip", b =>
                 {
                     b.HasOne("GymManagmentSystem.Entities.Member", "Member")
-                        .WithMany()
+                        .WithMany("memberShips")
                         .HasForeignKey("MemberId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -335,6 +336,11 @@ namespace GymManagmentSystem.Migrations
                         .IsRequired();
 
                     b.Navigation("Traineer");
+                });
+
+            modelBuilder.Entity("GymManagmentSystem.Entities.Member", b =>
+                {
+                    b.Navigation("memberShips");
                 });
 
             modelBuilder.Entity("GymManagmentSystem.Entities.Plan", b =>

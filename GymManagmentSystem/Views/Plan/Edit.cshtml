@@ -1,5 +1,5 @@
-﻿@using GymManagmentSystem.Entities
-@model Plan
+﻿
+@model UpdatePlanViewModel
 
 @{
     ViewData["Title"] = "Edit Plan";
@@ -12,7 +12,8 @@
     </div>
 </div>
 
-<form asp-controller="Plan" asp-action="Edit" method="post" class="card-r form-card">
+<form asp-controller="Plan" asp-action="Edit" method="post" class="card-r form-card" novalidate>
+    <div asp-validation-summary="ModelOnly" class="form-alert"></div>
 
     <div class="form-section">
         <div class="form-grid">
@@ -27,6 +28,7 @@
                     <input asp-for="Price" type="number" step="0.01" min="0.01" class="input-r" />
                     <span class="addon">EGP</span>
                 </div>
+                <span asp-validation-for="Price" class="field-error"></span>
             </div>
             <div class="field">
                 <label asp-for="DurationDays"></label>
@@ -34,12 +36,14 @@
                     <input asp-for="DurationDays" type="number" class="input-r" />
                     <span class="addon">days</span>
                 </div>
-                <span asp-validation-for="DurationDays"></span>
+                <span asp-validation-for="DurationDays" class="field-error"></span>
             </div>
             <div class="field full">
-                <label asp-for="Dwscription"></label>
-                <textarea asp-for="Dwscription" class="input-r" rows="4"></textarea>
+                <label asp-for="Description"></label>
+                <textarea asp-for="Description" class="input-r" rows="4"></textarea>
+                <span asp-validation-for="Description" class="field-error"></span>
             </div>
+            
         </div>
     </div>
 
@@ -47,6 +51,9 @@
         <a class="btn-r btn-ghost-r" asp-action="Index">Cancel</a>
         <button type="submit" class="btn-r btn-primary-r"><i class="bi bi-check2"></i> Save plan</button>
     </div>
-    <div asp-validation-summary="ModelOnly"></div>
+    
 </form>
 
+@section ValidationScripts{
+    <partial name="_ValidationScriptsPartial"/>
+}

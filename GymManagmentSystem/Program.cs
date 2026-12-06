@@ -1,7 +1,11 @@
 using GymManagmentSystem.Contexts;
+using GymManagmentSystem.Interfaces;
 using GymManagmentSystem.Repositories;
 using GymManagmentSystem.Repositories.Classes;
 using GymManagmentSystem.Repositories.Interfaces;
+using GymManagmentSystem.Services.Classes;
+using GymManagmentSystem.Services.Interfaces;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace GymManagmentSystem
@@ -13,7 +17,10 @@ namespace GymManagmentSystem
             var builder = WebApplication.CreateBuilder(args);
 
             // Register services
-            builder.Services.AddControllersWithViews();
+            builder.Services.AddControllersWithViews(o =>
+            {
+                o.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
+            });
 
             builder.Services.AddDbContext<GymdbContext>(options =>
             {
@@ -22,8 +29,19 @@ namespace GymManagmentSystem
                         "DefaultConnection"));
             });
 
+            #region Repository
             builder.Services.AddScoped<IPlanRepository, PlanRepository>();
-            builder.Services.AddScoped<IMembershipRepository , MemberShipRepository>();   
+            builder.Services.AddScoped<IMembershipRepository, MemberShipRepository>();
+            builder.Services.AddScoped<IMemberRepository, MemberRepository>();
+            builder.Services.AddScoped<ITrainerRepository,TraineerRepository>();
+            #endregion
+
+            #region Services
+            builder.Services.AddScoped<IPlanService, PlanService>();
+            builder.Services.AddScoped<IMemberService, MemberService>();
+            builder.Services.AddScoped<ITraineerService, TraineerService>();
+            #endregion
+            
 
             // Build the application
             var app = builder.Build();

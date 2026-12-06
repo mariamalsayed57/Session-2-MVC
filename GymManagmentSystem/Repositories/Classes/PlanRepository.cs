@@ -23,5 +23,19 @@ namespace GymManagmentSystem.Repositories.Classes
         {
             return await _dbcontext.Plans.FindAsync([Id], ct);
         }
+
+        public async Task<int> UpdatedAsync(CancellationToken ct = default)
+        {
+            //_dbcontext.Plans.Update(plan);
+            try
+            {
+                return await _dbcontext.SaveChangesAsync();
+
+            }catch (DbUpdateException fail)
+            {
+                Console.WriteLine(fail);
+                return 0;
+            }
+        }
     }
 }
