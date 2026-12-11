@@ -92,7 +92,7 @@ namespace GymManagmentSystem.Controllers
             return View(trainer);
         }
 
-        // POST: /Traineer/Edit/5
+        // POST: /Traineer/Edit
         [HttpPost]
         
         public async Task<IActionResult> Edit(int id, UpdateTraineerViewModel model, CancellationToken ct)

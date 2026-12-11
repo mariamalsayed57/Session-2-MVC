@@ -1,4 +1,5 @@
-﻿using GymManagmentSystem.Entities;
+﻿using AutoMapper;
+using GymManagmentSystem.Entities;
 using GymManagmentSystem.Repositories.Interfaces;
 using GymManagmentSystem.Services.Interfaces;
 using GymManagmentSystem.ViewModels.TraineerViewModels;
@@ -9,29 +10,16 @@ namespace GymManagmentSystem.Services.Classes
     public class TraineerService : ITraineerService
     {
         private readonly ITrainerRepository _trainerRepository;
+        private readonly IMapper _mapper;
 
-        public TraineerService(ITrainerRepository trainerRepository)
+        public TraineerService(ITrainerRepository trainerRepository, IMapper mapper)
         {
             _trainerRepository = trainerRepository;
+            _mapper = mapper;
         }
         public async Task<bool> CreateTrainerAsync(CreateTraineerViewModel model, CancellationToken ct = default)
         {
-            var trainer = new Traineer
-            {
-                Name = model.Name,
-                Email = model.Email,
-                Phone = model.Phone,
-                DateBirth = model.DateBirth,
-                Gender = model.Gender!.Value,
-                Specialties = model.Specialties!.Value,
-                HireDate = DateTime.UtcNow,
-                Address = new Address
-                {
-                    BuldingNumber = model.BuildingNumber,
-                    Street = model.Street,
-                    City = model.City
-                }
-            };
+            var trainer = _mapper.Map<Traineer>(model);
 
             try
             {

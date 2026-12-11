@@ -1,4 +1,5 @@
-﻿using GymManagmentSystem.Interfaces;
+﻿using AutoMapper;
+using GymManagmentSystem.Interfaces;
 using GymManagmentSystem.Repositories.Classes;
 using GymManagmentSystem.Repositories.Interfaces;
 using GymManagmentSystem.ViewModels.PlanViewModels;
@@ -9,24 +10,18 @@ namespace GymManagmentSystem.Services.Classes
     {
         private readonly IPlanRepository _planRepository;
         private readonly IMembershipRepository _membershipRepository;
+        private readonly IMapper _mapper;
 
-        public PlanService(IPlanRepository planRepository,IMembershipRepository membershipRepository)
+        public PlanService(IPlanRepository planRepository,IMembershipRepository membershipRepository , IMapper mapper)
         {
             _planRepository = planRepository;
             _membershipRepository = membershipRepository;
+            _mapper = mapper;
         }
         public async Task<IEnumerable<PlanViewModel>> GetAllPlanAsync(CancellationToken ct = default)
         {
             var Plans = await _planRepository.GetAllAsync();
-            var planViewModel = Plans.Select(p => new PlanViewModel()
-            {
-                Id = p.Id,
-                Name = p.Name,
-                Price = p.Price,
-                DurationDays = p.DurationDays,
-                Description = p.Description,
-                IsActive = p.IsActive
-            });
+            var planViewModel = _mapper.Map<IEnumerable<PlanViewModel>>(Plans);
             return planViewModel;
         }
 
@@ -74,9 +69,7 @@ namespace GymManagmentSystem.Services.Classes
                 return false;
             }
 
-            plan.Price = updatePlan.Price;
-            plan.Description = updatePlan.Description;
-            plan.DurationDays = updatePlan.DurationDays;
+            _mapper.Map(updatePlan, plan);
             plan.UpdatedAt = DateTime.UtcNow;
 
             //Update Plan

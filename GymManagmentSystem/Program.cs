@@ -1,12 +1,14 @@
 using GymManagmentSystem.Contexts;
+using GymManagmentSystem.DataSeeding;
 using GymManagmentSystem.Interfaces;
-using GymManagmentSystem.Repositories;
+using GymManagmentSystem.Proflles;
 using GymManagmentSystem.Repositories.Classes;
 using GymManagmentSystem.Repositories.Interfaces;
 using GymManagmentSystem.Services.Classes;
 using GymManagmentSystem.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+
 
 namespace GymManagmentSystem
 {
@@ -29,6 +31,11 @@ namespace GymManagmentSystem
                         "DefaultConnection"));
             });
 
+            builder.Services.AddAutoMapper(config =>
+            {
+                config.AddProfile(new MappingProfile());
+            });
+
             #region Repository
             builder.Services.AddScoped<IPlanRepository, PlanRepository>();
             builder.Services.AddScoped<IMembershipRepository, MemberShipRepository>();
@@ -45,6 +52,12 @@ namespace GymManagmentSystem
 
             // Build the application
             var app = builder.Build();
+
+            #region Data Seeding
+
+
+            //GymDataSeeding
+            #endregion
 
             // Configure the HTTP request pipeline
             if (!app.Environment.IsDevelopment())
