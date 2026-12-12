@@ -23,7 +23,7 @@ namespace GymManagmentSystem.Services.Classes
 
             try
             {
-                await _trainerRepository.AddTrainerAsync(trainer, ct);
+                await _trainerRepository.AddAsync(trainer, ct);
                 return true;
             }
             catch (DbUpdateException)
@@ -40,7 +40,7 @@ namespace GymManagmentSystem.Services.Classes
 
             try
             {
-                await _trainerRepository.DeleteTrainerAsync(trainer, ct);
+                await _trainerRepository.DeleteAsync(trainer, ct);
                 return true;
             }
             catch (DbUpdateException)
@@ -51,7 +51,7 @@ namespace GymManagmentSystem.Services.Classes
 
         public async Task<IEnumerable<TraineerViewModel>> GetAllTrainerAsync(CancellationToken ct = default)
         {
-            var trainers = await _trainerRepository.GetAllTrainerAsync(ct);
+            var trainers = await _trainerRepository.GetAllAsync(ct);
 
             return trainers.Select(t => new TraineerViewModel
             {
@@ -115,7 +115,7 @@ namespace GymManagmentSystem.Services.Classes
 
             try
             {
-                await _trainerRepository.UpdateAsync(ct);
+                await _trainerRepository.UpdatedAsync(ct);
                 return true;
             }
             catch (DbUpdateException)

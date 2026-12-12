@@ -3,7 +3,7 @@ using GymManagmentSystem.Entities;
 using Microsoft.EntityFrameworkCore;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using static System.Net.WebRequestMethods;
+
 
 namespace GymManagmentSystem.DataSeeding
 {
@@ -40,10 +40,10 @@ namespace GymManagmentSystem.DataSeeding
         private static List<T> LoadDataFromJsonFile<T>(string FolderPath, string FileName)
         {
             var filepath = Path.Combine(FolderPath, FileName);
-            if (!System.IO.File.Exists(filepath))
+            if (!File.Exists(filepath))
                 throw new FileNotFoundException($"Seed Data File Not Found : {filepath}");
 
-            var data = System.IO.File.ReadAllText(filepath);
+            var data = File.ReadAllText(filepath);
 
             var options = new JsonSerializerOptions()
             {

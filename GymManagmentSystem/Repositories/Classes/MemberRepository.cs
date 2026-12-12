@@ -5,32 +5,13 @@ using Microsoft.EntityFrameworkCore;
 
 namespace GymManagmentSystem.Repositories.Classes
 {
-    public class MemberRepository : IMemberRepository
+    public class MemberRepository :GenericRepository<Member>, IMemberRepository
     {
-        private readonly GymdbContext _gymdbContext;
-
-        public MemberRepository(GymdbContext gymdbContext)
+       
+        public MemberRepository(GymdbContext gymdbContext):base(gymdbContext)
         {
-            _gymdbContext = gymdbContext;
+            
         }
-
-        public async Task<int> AddASync(Member member, CancellationToken ct = default)
-        {
-            _gymdbContext.Members.Add(member);
-            try
-            {
-                return await _gymdbContext.SaveChangesAsync();
-            }
-            catch (DbUpdateException ex)
-            {
-                Console.WriteLine(ex);
-                return 0;
-            }
-
-        }
-
-        public async Task<IEnumerable<Member>> GetAllMemberAsync(CancellationToken ct = default)
-        => await _gymdbContext.Members.AsNoTracking().ToListAsync(ct);
 
         public async Task<Member?> GetMemberByIdWithCurrentOrUpcomingMemberShipAsync(int id, DateTime now, CancellationToken ct = default)
         {
@@ -46,8 +27,6 @@ namespace GymManagmentSystem.Repositories.Classes
                 .FirstOrDefaultAsync(m => m.Id == id, ct);
         }
 
-        public async Task<int> UpdateAsync(CancellationToken ct = default)
-        => await _gymdbContext.SaveChangesAsync(ct);
 
     }
 }

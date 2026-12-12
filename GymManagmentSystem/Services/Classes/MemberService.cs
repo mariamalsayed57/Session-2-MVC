@@ -24,7 +24,7 @@ namespace GymManagmentSystem.Services.Classes
 
             try
             {
-                await _memberRepository.AddASync(member);
+                await _memberRepository.AddAsync(member);
                 return true;
             }
             catch(DbUpdateException)
@@ -36,7 +36,7 @@ namespace GymManagmentSystem.Services.Classes
 
         public async Task<IEnumerable<MemberViewModel>> GetAllMemberAsync(CancellationToken ct = default)
         {
-            var members = await _memberRepository.GetAllMemberAsync(ct);
+            var members = await _memberRepository.GetAllAsync(ct);
             return _mapper.Map<IEnumerable<MemberViewModel>>(members);
         }
 
@@ -87,7 +87,7 @@ namespace GymManagmentSystem.Services.Classes
 
             try
             {
-                await _memberRepository.UpdateAsync(ct);
+                await _memberRepository.UpdatedAsync(ct);
                 return true;
             }
             catch (DbUpdateException)

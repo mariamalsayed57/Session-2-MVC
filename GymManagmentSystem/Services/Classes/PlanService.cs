@@ -9,10 +9,10 @@ namespace GymManagmentSystem.Services.Classes
     public class PlanService : IPlanService
     {
         private readonly IPlanRepository _planRepository;
-        private readonly IMembershipRepository _membershipRepository;
+        private readonly IMemberShipRepository _membershipRepository;
         private readonly IMapper _mapper;
 
-        public PlanService(IPlanRepository planRepository,IMembershipRepository membershipRepository , IMapper mapper)
+        public PlanService(IPlanRepository planRepository,IMemberShipRepository membershipRepository , IMapper mapper)
         {
             _planRepository = planRepository;
             _membershipRepository = membershipRepository;

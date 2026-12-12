@@ -14,7 +14,7 @@ namespace GymManagmentSystem
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
@@ -38,7 +38,7 @@ namespace GymManagmentSystem
 
             #region Repository
             builder.Services.AddScoped<IPlanRepository, PlanRepository>();
-            builder.Services.AddScoped<IMembershipRepository, MemberShipRepository>();
+            builder.Services.AddScoped<IMemberShipRepository, MemberShipRepository>();
             builder.Services.AddScoped<IMemberRepository, MemberRepository>();
             builder.Services.AddScoped<ITrainerRepository,TraineerRepository>();
             #endregion
@@ -47,16 +47,16 @@ namespace GymManagmentSystem
             builder.Services.AddScoped<IPlanService, PlanService>();
             builder.Services.AddScoped<IMemberService, MemberService>();
             builder.Services.AddScoped<ITraineerService, TraineerService>();
+            builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
+            builder.Services.AddScoped<IMemberShipService, MemberShipService>();
             #endregion
             
 
             // Build the application
             var app = builder.Build();
 
-            #region Data Seeding
-
-
-            //GymDataSeeding
+            #region Data Seeding And Migrate Database
+            await app.MigrateAndSeedingDatabase();
             #endregion
 
             // Configure the HTTP request pipeline

@@ -5,37 +5,20 @@ using Microsoft.EntityFrameworkCore;
 
 namespace GymManagmentSystem.Repositories.Classes
 {
-    public class PlanRepository : IPlanRepository
+    public class PlanRepository : GenericRepository<Plan> , IPlanRepository 
     {
-        private GymdbContext _dbcontext;
 
-        public PlanRepository(GymdbContext dbcontext)
+        public PlanRepository(GymdbContext dbcontext) : base(dbcontext)
         {
-            _dbcontext = dbcontext;
+
         }
 
-        public async Task<IEnumerable<Plan>> GetAllAsync(CancellationToken ct = default)
-        {
-            return await _dbcontext.Plans.AsNoTracking().ToListAsync();
-        }
 
         public async Task<Plan?> GetPlanByIdAsync(int Id, CancellationToken ct = default)
         {
-            return await _dbcontext.Plans.FindAsync([Id], ct);
+            return await _gymdbContext.Plans.FindAsync([Id], ct);
         }
 
-        public async Task<int> UpdatedAsync(CancellationToken ct = default)
-        {
-            //_dbcontext.Plans.Update(plan);
-            try
-            {
-                return await _dbcontext.SaveChangesAsync();
-
-            }catch (DbUpdateException fail)
-            {
-                Console.WriteLine(fail);
-                return 0;
-            }
-        }
+ 
     }
 }
